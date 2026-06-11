@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Moderation Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="navbar glass">
+        <div class="brand">
+          <span class="brand-mark">AI</span>
+          <div>
+            <h1>AI Moderation</h1>
+            <p>Hallucination Detector Dashboard</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="cards glass">
+          <article class="stat-card">
+            <p>Total Analyses</p>
+            <h2 id="totalAnalyses">0</h2>
+          </article>
+          <article class="stat-card">
+            <p>Safety Score</p>
+            <h2 id="safetyScore">100%</h2>
+          </article>
+          <article class="stat-card">
+            <p>Trust Score</p>
+            <h2 id="trustScore">100%</h2>
+          </article>
+          <article class="stat-card">
+            <p>Flagged Content</p>
+            <h2 id="flaggedContent">0</h2>
+          </article>
+        </section>
+
+        <section class="analyzer glass">
+          <div class="section-header">
+            <h2>Text Analyzer</h2>
+            <span class="badge" id="analysisCount">Live</span>
+          </div>
+
+          <textarea id="contentInput" placeholder="Paste AI-generated text here..."></textarea>
+
+          <div class="slider-row">
+            <label for="strictness">Strictness</label>
+            <span id="strictnessValue">5</span>
+          </div>
+          <input type="range" id="strictness" min="1" max="10" value="5" />
+
+          <div class="button-row">
+            <button id="analyzeBtn">Analyze</button>
+            <button id="clearBtn" class="secondary">Clear</button>
+          </div>
+        </section>
+
+        <section class="report glass">
+          <div class="section-header">
+            <h2>Moderation Report</h2>
+            <span id="riskLevel" class="risk-badge low">Low Risk</span>
+          </div>
+
+          <div class="report-grid">
+            <div class="report-card">
+              <span>Safety</span>
+              <strong id="reportSafety">100%</strong>
+            </div>
+            <div class="report-card">
+              <span>Trust</span>
+              <strong id="reportTrust">100%</strong>
+            </div>
+            <div class="report-card">
+              <span>Confidence</span>
+              <strong id="reportConfidence">100%</strong>
+            </div>
+            <div class="report-card">
+              <span>Toxic Words</span>
+              <strong id="reportToxic">0</strong>
+            </div>
+          </div>
+
+          <div class="report-panel">
+            <h3>Hallucination Warnings</h3>
+            <ul id="hallucinationList" class="report-list"></ul>
+          </div>
+
+          <div class="report-panel">
+            <h3>AI Explanation</h3>
+            <p id="explanationText">No analysis performed yet.</p>
+          </div>
+        </section>
+
+        <section class="activity glass">
+          <div class="section-header">
+            <h2>Activity Logs</h2>
+          </div>
+          <div id="activityList" class="activity-list"></div>
+        </section>
+
+        <section class="charts glass">
+          <div class="section-header">
+            <h2>Charts</h2>
+          </div>
+          <canvas id="trendChart"></canvas>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
